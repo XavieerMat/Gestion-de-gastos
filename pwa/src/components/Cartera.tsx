@@ -120,7 +120,7 @@ export function Cartera() {
       <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon-192x192.png" alt="" className="size-11 rounded-2xl shadow-sm ring-4 ring-white" />
+          <img src="/logo.svg" alt="" className="size-11 drop-shadow-[0_6px_12px_rgb(37_99_235/0.3)]" />
           <div>
             <h1 className="font-display text-2xl font-semibold tracking-tight text-slate-800">Mi Cartera</h1>
             <p className="text-xs text-slate-500">Tus gastos, incluso sin internet</p>

@@ -4,11 +4,12 @@
  * - Archivos estáticos de Next (/_next/static): caché primero (son inmutables).
  * - Recibe mensajes de la página y dispara notificaciones nativas del sistema.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `cartera-${VERSION}`;
 const PRECARGA = [
   "/",
   "/manifest.webmanifest",
+  "/logo.svg",
   "/icon-192x192.png",
   "/icon-512x512.png",
   "/icon-maskable-512x512.png",

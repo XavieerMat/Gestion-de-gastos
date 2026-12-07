@@ -21,7 +21,13 @@ export const metadata: Metadata = {
     "Cartera digital personal que funciona sin conexión y te avisa cuando estás por agotar tu presupuesto.",
   applicationName: "Mi Cartera",
   appleWebApp: { capable: true, title: "Mi Cartera", statusBarStyle: "default" },
-  icons: { apple: "/apple-touch-icon.png", icon: "/icon-192x192.png" },
+  icons: {
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
