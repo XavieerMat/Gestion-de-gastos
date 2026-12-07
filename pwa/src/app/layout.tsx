@@ -1,18 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { ProveedorToasts } from "@/components/Toasts";
 import { RegistroSW } from "@/components/RegistroSW";
 
-// Texto: Plus Jakarta Sans. Títulos y cifras: Outfit (geométrica, moderna).
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Tipografía sobria de uso institucional/financiero.
+const plex = IBM_Plex_Sans({
+  variable: "--font-plex",
   subsets: ["latin"],
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Cartera digital personal que funciona sin conexión y te avisa cuando estás por agotar tu presupuesto.",
   applicationName: "Mi Cartera",
-  appleWebApp: { capable: true, title: "Mi Cartera", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Mi Cartera", statusBarStyle: "black-translucent" },
   icons: {
     icon: [
       { url: "/logo.svg", type: "image/svg+xml" },
@@ -31,18 +27,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6faf8",
+  themeColor: "#1e3a8a",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="es-MX"
-      className={`${jakarta.variable} ${outfit.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-[#f6faf8] font-sans text-slate-700">
+    <html lang="es-MX" className={`${plex.variable} h-full antialiased`}>
+      <body className="min-h-full bg-slate-100 font-sans text-slate-800">
         <ProveedorToasts>{children}</ProveedorToasts>
         <RegistroSW />
       </body>

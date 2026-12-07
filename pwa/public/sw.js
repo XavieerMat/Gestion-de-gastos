@@ -4,7 +4,7 @@
  * - Archivos estáticos de Next (/_next/static): caché primero (son inmutables).
  * - Recibe mensajes de la página y dispara notificaciones nativas del sistema.
  */
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = `cartera-${VERSION}`;
 const PRECARGA = [
   "/",

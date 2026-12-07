@@ -116,44 +116,33 @@ export function BarraEstado() {
     }
   }
 
+  const chip = "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium";
+  const botonChip = `${chip} bg-white text-blue-900 hover:bg-blue-50`;
+
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-          enLinea ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
-        }`}
+        className={`${chip} ${enLinea ? "bg-blue-800 text-blue-50" : "bg-amber-300 text-amber-950"}`}
         aria-live="polite"
       >
-        <span className={`size-2 rounded-full ${enLinea ? "bg-emerald-500" : "bg-amber-400"}`} />
+        <span className={`size-2 rounded-full ${enLinea ? "bg-emerald-400" : "bg-amber-700"}`} />
         {enLinea ? "En línea" : "Modo offline"}
       </span>
 
       {permiso === "granted" ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
-          🔔 Alertas activas
-        </span>
+        <span className={`${chip} bg-blue-800 text-blue-50`}>Alertas activas</span>
       ) : permiso !== "unsupported" ? (
-        <button
-          type="button"
-          onClick={activarAlertas}
-          className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50"
-        >
-          {permiso === "denied" ? "🔕 Alertas bloqueadas" : "🔔 Activar alertas"}
+        <button type="button" onClick={activarAlertas} className={botonChip}>
+          {permiso === "denied" ? "Alertas bloqueadas" : "Activar alertas"}
         </button>
       ) : null}
 
       {instalada ? (
-        <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
-          📱 App instalada
-        </span>
+        <span className={`${chip} bg-blue-800 text-blue-50`}>App instalada</span>
       ) : (
         promptInstalar && (
-          <button
-            type="button"
-            onClick={instalar}
-            className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-200"
-          >
-            ⬇ Instalar app
+          <button type="button" onClick={instalar} className={botonChip}>
+            Instalar app
           </button>
         )
       )}
