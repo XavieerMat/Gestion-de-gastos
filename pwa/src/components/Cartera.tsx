@@ -172,10 +172,24 @@ function Resumen({ estado }: { estado: Estado }) {
           <p className="text-sm font-medium text-slate-500">Saldo disponible</p>
           <p
             className={`mt-1 font-display text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl ${
-              r.saldo < 0 ? "text-rose-500" : "text-slate-800"
+              r.restante < 0 ? "text-rose-500" : "text-slate-800"
             }`}
           >
-            {dinero(r.saldo)}
+            {dinero(r.restante)}
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            {r.restante >= 0 ? (
+              <>
+                Te queda de los <span className="tabular-nums">{dinero(estado.presupuesto)}</span> asignados{" "}
+                {textoPeriodo}
+              </>
+            ) : (
+              <>
+                Te pasaste por{" "}
+                <strong className="font-semibold tabular-nums text-rose-600">{dinero(-r.restante)}</strong> del
+                presupuesto {textoPeriodo}
+              </>
+            )}
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-emerald-50 p-4">
@@ -223,13 +237,6 @@ function Resumen({ estado }: { estado: Estado }) {
             Gastado {textoPeriodo}:{" "}
             <strong className="font-semibold tabular-nums text-slate-800">{dinero(r.gastosPeriodo)}</strong> de{" "}
             <span className="tabular-nums">{dinero(estado.presupuesto)}</span>
-          </p>
-          <p className="text-sm text-slate-500">
-            {r.restante >= 0 ? (
-              <>Te quedan <strong className="font-semibold tabular-nums text-emerald-700">{dinero(r.restante)}</strong></>
-            ) : (
-              <>Te pasaste por <strong className="font-semibold tabular-nums text-rose-600">{dinero(-r.restante)}</strong></>
-            )}
           </p>
         </div>
       </div>
