@@ -120,7 +120,7 @@ export function BarraEstado() {
     <div className="flex flex-wrap items-center gap-2">
       <span
         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-          enLinea ? "bg-emerald-100 text-emerald-800" : "bg-slate-800 text-white"
+          enLinea ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
         }`}
         aria-live="polite"
       >
@@ -136,7 +136,7 @@ export function BarraEstado() {
         <button
           type="button"
           onClick={activarAlertas}
-          className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50"
+          className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50"
         >
           {permiso === "denied" ? "🔕 Alertas bloqueadas" : "🔔 Activar alertas"}
         </button>
@@ -151,7 +151,7 @@ export function BarraEstado() {
           <button
             type="button"
             onClick={instalar}
-            className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-700"
+            className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-200"
           >
             ⬇ Instalar app
           </button>

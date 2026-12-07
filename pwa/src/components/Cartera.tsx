@@ -120,9 +120,9 @@ export function Cartera() {
       <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon-192x192.png" alt="" className="size-10 rounded-xl shadow-sm" />
+          <img src="/icon-192x192.png" alt="" className="size-11 rounded-2xl shadow-sm ring-4 ring-white" />
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">Mi Cartera</h1>
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-slate-800">Mi Cartera</h1>
             <p className="text-xs text-slate-500">Tus gastos, incluso sin internet</p>
           </div>
         </div>
@@ -131,7 +131,7 @@ export function Cartera() {
 
       <Resumen estado={estado} />
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-6">
           <FormularioMovimiento key="nuevo" alGuardar={guardarMovimiento} />
           <FormularioPresupuesto
@@ -157,37 +157,68 @@ function Resumen({ estado }: { estado: Estado }) {
   const r = resumen(estado);
   const pct = Math.min(r.porcentaje, 100);
   const nivel = r.porcentaje >= 100 ? "rojo" : r.porcentaje >= 80 ? "ambar" : "verde";
-  const colorBarra = { verde: "bg-emerald-400", ambar: "bg-amber-400", rojo: "bg-red-500" }[nivel];
+  const colorBarra = {
+    verde: "bg-gradient-to-r from-emerald-300 to-teal-400",
+    ambar: "bg-gradient-to-r from-amber-300 to-orange-400",
+    rojo: "bg-gradient-to-r from-rose-400 to-red-500",
+  }[nivel];
+  const colorPct = { verde: "text-emerald-600", ambar: "text-amber-600", rojo: "text-rose-600" }[nivel];
   const textoPeriodo = estado.periodo === "mensual" ? "este mes" : "esta semana";
 
   return (
-    <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 to-emerald-900 text-white shadow-xl">
+    <section className="overflow-hidden rounded-[2rem] bg-white/80 shadow-[0_8px_30px_-12px_rgb(16_185_129/0.25)] ring-1 ring-emerald-100 backdrop-blur">
       <div className="grid gap-6 p-6 sm:grid-cols-[1.2fr_1fr] sm:p-8">
         <div>
-          <p className="text-sm font-medium text-emerald-100">Saldo disponible</p>
+          <p className="text-sm font-medium text-slate-500">Saldo disponible</p>
           <p
-            className={`mt-1 text-4xl font-bold tabular-nums tracking-tight sm:text-5xl ${
-              r.saldo < 0 ? "text-red-200" : ""
+            className={`mt-1 font-display text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl ${
+              r.restante < 0 ? "text-rose-500" : "text-slate-800"
             }`}
           >
-            {dinero(r.saldo)}
+            {dinero(r.restante)}
           </p>
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-white/10 p-3">
-              <p className="text-xs text-emerald-100">↑ Total ingresos</p>
-              <p className="text-lg font-semibold tabular-nums">{dinero(r.ingresos)}</p>
+          <p className="mt-1 text-sm text-slate-500">
+            {r.restante >= 0 ? (
+              <>
+                Te queda de los <span className="tabular-nums">{dinero(estado.presupuesto)}</span> asignados{" "}
+                {textoPeriodo}
+              </>
+            ) : (
+              <>
+                Te pasaste por{" "}
+                <strong className="font-semibold tabular-nums text-rose-600">{dinero(-r.restante)}</strong> del
+                presupuesto {textoPeriodo}
+              </>
+            )}
+          </p>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-emerald-50 p-4">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                <span className="flex size-5 items-center justify-center rounded-full bg-emerald-100">↑</span>
+                Total ingresos
+              </p>
+              <p className="mt-1 font-display text-xl font-semibold tabular-nums text-slate-800">
+                {dinero(r.ingresos)}
+              </p>
             </div>
-            <div className="rounded-2xl bg-white/10 p-3">
-              <p className="text-xs text-emerald-100">↓ Total egresos</p>
-              <p className="text-lg font-semibold tabular-nums">{dinero(r.gastos)}</p>
+            <div className="rounded-2xl bg-orange-50 p-4">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-orange-700">
+                <span className="flex size-5 items-center justify-center rounded-full bg-orange-100">↓</span>
+                Total egresos
+              </p>
+              <p className="mt-1 font-display text-xl font-semibold tabular-nums text-slate-800">
+                {dinero(r.gastos)}
+              </p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col justify-center rounded-2xl bg-black/15 p-4">
+        <div className="flex flex-col justify-center rounded-3xl bg-gradient-to-br from-emerald-50/80 via-teal-50/60 to-sky-50/80 p-5 ring-1 ring-emerald-100/70">
           <div className="flex items-baseline justify-between">
-            <p className="text-sm font-medium text-emerald-100">Presupuesto {estado.periodo}</p>
-            <p className="text-2xl font-bold tabular-nums">{Math.round(r.porcentaje)} %</p>
+            <p className="text-sm font-medium text-slate-600">Presupuesto {estado.periodo}</p>
+            <p className={`font-display text-3xl font-semibold tabular-nums ${colorPct}`}>
+              {Math.round(r.porcentaje)}%
+            </p>
           </div>
           <div
             role="progressbar"
@@ -195,23 +226,17 @@ function Resumen({ estado }: { estado: Estado }) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pct)}
-            className="mt-3 h-3 overflow-hidden rounded-full bg-white/20"
+            className="mt-3 h-2.5 overflow-hidden rounded-full bg-white ring-1 ring-emerald-100"
           >
             <div
               className={`h-full rounded-full transition-[width] duration-500 ${colorBarra}`}
               style={{ width: `${pct}%` }}
             />
           </div>
-          <p className="mt-3 text-sm text-emerald-50">
-            Gastado {textoPeriodo}: <strong className="tabular-nums">{dinero(r.gastosPeriodo)}</strong> de{" "}
+          <p className="mt-4 text-sm text-slate-600">
+            Gastado {textoPeriodo}:{" "}
+            <strong className="font-semibold tabular-nums text-slate-800">{dinero(r.gastosPeriodo)}</strong> de{" "}
             <span className="tabular-nums">{dinero(estado.presupuesto)}</span>
-          </p>
-          <p className="text-sm text-emerald-100">
-            {r.restante >= 0 ? (
-              <>Te quedan <strong className="tabular-nums">{dinero(r.restante)}</strong></>
-            ) : (
-              <>Te pasaste por <strong className="tabular-nums">{dinero(-r.restante)}</strong></>
-            )}
           </p>
         </div>
       </div>
@@ -219,8 +244,10 @@ function Resumen({ estado }: { estado: Estado }) {
       {nivel !== "verde" && (
         <div
           role="alert"
-          className={`px-6 py-3 text-sm font-medium sm:px-8 ${
-            nivel === "rojo" ? "bg-red-600 text-white" : "bg-amber-400 text-amber-950"
+          className={`border-t px-6 py-3 text-sm font-medium sm:px-8 ${
+            nivel === "rojo"
+              ? "border-rose-100 bg-rose-50 text-rose-700"
+              : "border-amber-100 bg-amber-50 text-amber-800"
           }`}
         >
           {nivel === "rojo"
@@ -235,7 +262,12 @@ function Resumen({ estado }: { estado: Estado }) {
 // ---------------------------------------------------------------------------
 
 const claseInput =
-  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20";
+  "w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100";
+
+const claseTarjeta =
+  "rounded-[2rem] bg-white/80 p-5 shadow-[0_8px_30px_-16px_rgb(15_23_42/0.15)] ring-1 ring-slate-100 backdrop-blur sm:p-6";
+
+const claseTitulo = "font-display text-lg font-semibold text-slate-800";
 
 function FormularioMovimiento({
   inicial,
@@ -285,11 +317,11 @@ function FormularioMovimiento({
   return (
     <form
       onSubmit={enviar}
-      className={editando ? "flex flex-col gap-3" : "flex flex-col gap-3 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200"}
+      className={editando ? "flex flex-col gap-3" : `flex flex-col gap-3.5 ${claseTarjeta}`}
     >
-      {!editando && <h2 className="text-base font-semibold text-slate-900">Nuevo movimiento</h2>}
+      {!editando && <h2 className={claseTitulo}>Nuevo movimiento</h2>}
 
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1" role="radiogroup" aria-label="Tipo">
+      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100/80 p-1" role="radiogroup" aria-label="Tipo">
         {(["gasto", "ingreso"] as Tipo[]).map((t) => (
           <button
             key={t}
@@ -297,11 +329,11 @@ function FormularioMovimiento({
             role="radio"
             aria-checked={tipo === t}
             onClick={() => cambiarTipo(t)}
-            className={`rounded-lg py-2 text-sm font-semibold transition ${
+            className={`rounded-xl py-2 text-sm font-semibold transition ${
               tipo === t
                 ? t === "gasto"
-                  ? "bg-white text-amber-700 shadow-sm"
-                  : "bg-white text-emerald-700 shadow-sm"
+                  ? "bg-white text-orange-600 shadow-sm"
+                  : "bg-white text-emerald-600 shadow-sm"
                 : "text-slate-500 hover:text-slate-700"
             }`}
           >
@@ -310,7 +342,7 @@ function FormularioMovimiento({
         ))}
       </div>
 
-      <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+      <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-slate-600">
         Concepto
         <input
           className={claseInput}
@@ -322,7 +354,7 @@ function FormularioMovimiento({
       </label>
 
       <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+        <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-slate-600">
           Monto (MXN)
           <input
             className={`${claseInput} tabular-nums`}
@@ -335,7 +367,7 @@ function FormularioMovimiento({
             placeholder="0.00"
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+        <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-slate-600">
           Categoría
           <select className={claseInput} value={categoria} onChange={(e) => setCategoria(e.target.value)}>
             {CATEGORIAS[tipo].map((c) => (
@@ -354,15 +386,17 @@ function FormularioMovimiento({
           <button
             type="button"
             onClick={alCancelar}
-            className="flex-1 rounded-xl bg-slate-100 py-2.5 font-semibold text-slate-700 hover:bg-slate-200"
+            className="flex-1 rounded-2xl bg-slate-100 py-2.5 font-semibold text-slate-600 hover:bg-slate-200"
           >
             Cancelar
           </button>
         )}
         <button
           type="submit"
-          className={`flex-1 rounded-xl py-2.5 font-semibold text-white shadow-sm transition ${
-            tipo === "gasto" ? "bg-amber-600 hover:bg-amber-700" : "bg-emerald-600 hover:bg-emerald-700"
+          className={`flex-1 rounded-2xl py-3 font-semibold shadow-sm transition active:scale-[0.98] ${
+            tipo === "gasto"
+              ? "bg-orange-100 text-orange-700 hover:bg-orange-200"
+              : "bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
           }`}
         >
           {editando ? "Guardar cambios" : tipo === "gasto" ? "Registrar gasto" : "Registrar ingreso"}
@@ -396,10 +430,10 @@ function FormularioPresupuesto({
   }
 
   return (
-    <form onSubmit={enviar} className="flex flex-col gap-3 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-      <h2 className="text-base font-semibold text-slate-900">Límite de presupuesto</h2>
+    <form onSubmit={enviar} className={`flex flex-col gap-3.5 ${claseTarjeta}`}>
+      <h2 className={claseTitulo}>Límite de presupuesto</h2>
       <div className="grid grid-cols-[1fr_auto] gap-3">
-        <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+        <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-slate-600">
           Monto límite (MXN)
           <input
             className={`${claseInput} tabular-nums`}
@@ -411,7 +445,7 @@ function FormularioPresupuesto({
             onChange={(e) => setValor(e.target.value)}
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+        <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-slate-600">
           Periodo
           <select className={claseInput} value={per} onChange={(e) => setPer(e.target.value as Periodo)}>
             <option value="semanal">Semanal</option>
@@ -422,7 +456,7 @@ function FormularioPresupuesto({
       {error && <p className="text-sm font-medium text-red-600">{error}</p>}
       <button
         type="submit"
-        className="rounded-xl bg-slate-900 py-2.5 font-semibold text-white shadow-sm hover:bg-slate-700"
+        className="rounded-2xl bg-sky-100 py-3 font-semibold text-sky-700 shadow-sm transition hover:bg-sky-200 active:scale-[0.98]"
       >
         Actualizar presupuesto
       </button>
@@ -451,12 +485,12 @@ function ListaMovimientos({
     .sort((a, b) => b.fecha.localeCompare(a.fecha));
 
   return (
-    <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+    <section className={claseTarjeta}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-slate-900">
-          Movimientos <span className="text-slate-400">({movimientos.length})</span>
+        <h2 className={claseTitulo}>
+          Movimientos <span className="font-normal text-slate-400">({movimientos.length})</span>
         </h2>
-        <div className="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm">
+        <div className="flex gap-1 rounded-2xl bg-slate-100/80 p-1 text-sm">
           {(
             [
               ["todos", "Todos"],
@@ -469,7 +503,7 @@ function ListaMovimientos({
               type="button"
               onClick={() => setFiltro(f)}
               aria-pressed={filtro === f}
-              className={`rounded-lg px-3 py-1 font-medium ${
+              className={`rounded-xl px-3 py-1 font-medium ${
                 filtro === f ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
               }`}
             >
@@ -480,7 +514,7 @@ function ListaMovimientos({
       </div>
 
       {visibles.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">
+        <div className="rounded-3xl border border-dashed border-emerald-200 bg-emerald-50/40 p-10 text-center text-sm text-slate-500">
           <p className="text-3xl">🧾</p>
           <p className="mt-2">
             {movimientos.length === 0
@@ -489,10 +523,10 @@ function ListaMovimientos({
           </p>
         </div>
       ) : (
-        <ul className="flex flex-col divide-y divide-slate-100">
+        <ul className="flex flex-col gap-2">
           {visibles.map((m) =>
             editandoId === m.id ? (
-              <li key={m.id} className="py-3">
+              <li key={m.id} className="rounded-3xl bg-slate-50 p-4">
                 <FormularioMovimiento
                   inicial={m}
                   alGuardar={(mm, ed) => {
@@ -503,24 +537,27 @@ function ListaMovimientos({
                 />
               </li>
             ) : (
-              <li key={m.id} className="group flex items-center gap-3 py-3">
+              <li
+                key={m.id}
+                className="group flex items-center gap-3 rounded-2xl px-2 py-2.5 transition hover:bg-slate-50"
+              >
                 <span
                   aria-hidden
-                  className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-lg ${
-                    m.tipo === "gasto" ? "bg-amber-50" : "bg-emerald-50"
+                  className={`flex size-11 shrink-0 items-center justify-center rounded-2xl text-lg ${
+                    m.tipo === "gasto" ? "bg-orange-50" : "bg-emerald-50"
                   }`}
                 >
                   {EMOJI[m.categoria] ?? "📦"}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-slate-900">{m.concepto}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="truncate font-semibold text-slate-700">{m.concepto}</p>
+                  <p className="text-xs text-slate-400">
                     {m.categoria} · {fechaCorta.format(new Date(m.fecha))}
                   </p>
                 </div>
                 <p
-                  className={`shrink-0 font-semibold tabular-nums ${
-                    m.tipo === "gasto" ? "text-amber-700" : "text-emerald-700"
+                  className={`shrink-0 font-display text-lg font-semibold tabular-nums ${
+                    m.tipo === "gasto" ? "text-orange-600" : "text-emerald-600"
                   }`}
                 >
                   {m.tipo === "gasto" ? "−" : "+"}
@@ -556,8 +593,8 @@ function ListaMovimientos({
 function Esqueleto() {
   return (
     <div className="mx-auto w-full max-w-5xl animate-pulse px-4 pt-6 sm:px-6">
-      <div className="mb-5 h-10 w-48 rounded-xl bg-slate-200" />
-      <div className="h-56 rounded-3xl bg-slate-200" />
+      <div className="mb-5 h-11 w-48 rounded-2xl bg-emerald-100/60" />
+      <div className="h-56 rounded-[2rem] bg-white/80 ring-1 ring-emerald-100" />
     </div>
   );
 }

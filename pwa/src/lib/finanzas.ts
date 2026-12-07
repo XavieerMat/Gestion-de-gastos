@@ -126,7 +126,6 @@ export function resumen(estado: Estado, hoy = new Date()) {
   const porcentaje =
     estado.presupuesto > 0 ? (gastosPeriodo / estado.presupuesto) * 100 : 0;
   return {
-    saldo: ingresos - gastos,
     ingresos,
     gastos,
     ingresosPeriodo,
